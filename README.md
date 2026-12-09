@@ -1,4 +1,11 @@
 
+# EVOX Fone
+
+> **EVOX Fone** — fork do [Linphone](https://gitlab.linphone.org/BC/public/linphone-android), distribuído sob
+> GPLv3. As alterações deste fork estão registradas em [FORK.md](FORK.md).
+
+---
+
 [![pipeline status](https://gitlab.linphone.org/BC/public/linphone-android/badges/master/pipeline.svg)](https://gitlab.linphone.org/BC/public/linphone-android/commits/master) 
 [![weblate status](https://weblate.linphone.org/widget/linphone/linphone-android-6-0/status-badge.png)](https://weblate.linphone.org/engage/linphone/)
 
