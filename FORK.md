@@ -15,7 +15,15 @@
 
 | Arquivo | O que mudou | Motivo | Data | Contribuível ao upstream? |
 |---|---|---|---|---|
-| `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não (específico do fork) |
+| `app/build.gradle.kts` | `applicationId` → `br.net.evox.softphone` (namespace Kotlin `org.linphone` inalterado) | Identidade EVOX | 2026-12-09 | Não |
+| `app/src/main/res/values/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX | 2026-12-09 | Não |
+| `app/src/main/res/values-pt-rBR/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX / pt-BR | 2026-12-09 | Não |
+| `app/src/main/res/values/colors.xml` | Cor `evox_icon_background` (temporária) | Ícone temporário | 2026-12-09 | Não |
+| `app/src/main/res/mipmap-anydpi/ic_launcher.xml`, `ic_launcher_round.xml` | Fundo do ícone adaptativo e comentário `FORK:` | Remover marca Linphone | 2026-12-09 | Não |
+| `app/src/main/res/mipmap-*/ic_launcher*.png`, `linphone_launcher_icon_foreground.png` | Ícone temporário "EVOX" | Identidade visual ainda não definida | 2026-12-09 | Não |
+| `app/google-services.json` | Removido do versionamento (configuração Firebase da Belledonne) | Firebase da EVOX não é commitado | 2026-12-09 | Não |
+| `.gitignore` | Ignora `app/google-services.json` | Segurança | 2026-12-09 | Não |
+| `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
@@ -25,9 +33,10 @@
 
 ## Configurações de segurança alteradas em relação ao padrão
 
-- `app/google-services.json` (configuração Firebase da Belledonne) será removido do versionamento e incluído no
-  `.gitignore`; cada build usa a configuração Firebase da EVOX, que não é commitada.
-- `keystore.properties` do upstream permanece como está; o keystore de release da EVOX não é commitado.
+- `app/google-services.json` removido do versionamento; cada build usa a configuração Firebase da EVOX, que não é
+  commitada. Sem o arquivo, o build do upstream desabilita FCM/Crashlytics automaticamente.
+- `keystore.properties` do upstream permanece como está; o keystore de release da EVOX não é commitado
+  (`app/bc-android.keystore` já está no `.gitignore`).
 
 ## Pendências
 

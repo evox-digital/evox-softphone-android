@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- FORK: temporary EVOX icon; replace when the EVOX brand identity is defined. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/orange_main_500" />
+    <background android:drawable="@color/evox_icon_background" />
     <foreground android:drawable="@mipmap/linphone_launcher_icon_foreground" />
     <monochrome android:drawable="@mipmap/linphone_launcher_icon_foreground"/>
 </adaptive-icon>

@@ -1,4 +1,6 @@
 *.iml
+# FORK: EVOX Firebase configuration is local/CI-secret only.
+/app/google-services.json
 .gradle
 /local.properties
 .DS_Store
