@@ -39,7 +39,7 @@
 | `app/src/main/assets/linphonerc_default` | Serviços, vídeo, chat, reuniões, STUN, logs e versão desligados; sem domínio Linphone | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/assets/assistant_*_default_values` | Defaults do assistente sem serviços da Belledonne | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/core/CoreContext.kt` | Não reabilita URLs de logs/versão da Belledonne | Fase 1 | 2026-12-10 | Não |
-| `app/src/main/java/org/linphone/core/CorePreferences.kt` | Domínio padrão vazio | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/core/CorePreferences.kt` | Domínio padrão e domínios de push vazios | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/ui/assistant/AssistantActivity.kt` | Back do assistente considera a tela de serviços EVOX | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/ui/assistant/viewmodel/ThirdPartySipAccountLoginViewModel.kt` | Nome de exibição "serviço - usuário", senha obrigatória e conta padrão preservada | RF-03/RN-03 | 2026-12-10 | Sim (parte) |
 | `app/src/main/res/navigation/assistant_nav_graph.xml` | Serviços EVOX como início do assistente; telas de login EVOX; remove caminho para o assistente Linphone | Fase 1 | 2026-12-10 | Não |
@@ -47,6 +47,7 @@
 | `app/src/main/java/org/linphone/ui/main/help/fragment/HelpFragment.kt` | Oculta links EVOX ainda sem URL | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/ui/main/fragment/DrawerMenuFragment.kt` | Oculta Ajuda enquanto as URLs EVOX não existirem | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/res/values/strings.xml`, `values-pt-rBR/strings.xml` | Textos EVOX, remoção de links Belledonne e ajustes pt-BR | RF-13 | 2026-12-10 | Não |
+| `app/src/main/res/layout*/` (chamadas/contatos) | Endereços de exemplo `sip.linphone.org` trocados por `sip.evox.net.br` | Remover marca Linphone | 2026-12-10 | Não |
 | `app/src/main/res/layout/welcome_page_1.xml`, `layout-land/welcome_page_1.xml` | Logotipo horizontal EVOX no onboarding | RF-12 | 2026-12-10 | Não |
 | `.github/workflows/ci.yml` | Publica o APK debug como artefato | Teste pelo usuário | 2026-12-10 | Não |
 

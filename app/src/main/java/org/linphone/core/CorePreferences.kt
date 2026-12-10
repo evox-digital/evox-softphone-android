@@ -359,7 +359,8 @@ class CorePreferences
 
     @get:AnyThread @set:WorkerThread
     var pushNotificationCompatibleDomains: Array<String>
-        get() = config.getStringList("app", "push_notification_domains", arrayOf("sip.linphone.org"))
+        // FORK: no Linphone push domain; the EVOX push gateway will set its domains in Fase 2.
+        get() = config.getStringList("app", "push_notification_domains", emptyArray())
         set(value) {
             config.setStringList("app", "push_notification_domains", value)
         }
