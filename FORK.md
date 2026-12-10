@@ -17,6 +17,7 @@
 |---|---|
 | 0.1.0 | 6.2.11 |
 | 0.2.0 | 6.2.11 |
+| 0.2.1 | 6.2.11 |
 
 ## Alterações no núcleo (arquivos do projeto-base)
 
@@ -24,7 +25,7 @@
 |---|---|---|---|---|
 | `app/build.gradle.kts` | `applicationId` → `br.net.evox.softphone` (namespace Kotlin `org.linphone` inalterado) | Identidade EVOX | 2026-12-09 | Não |
 | `app/build.gradle.kts` | Versão EVOX `0.1.0` (`versionName`) e `versionCode` `100` (esquema `major*10000 + minor*100 + patch`) | Versionamento EVOX | 2026-12-09 | Não |
-| `gradle/libs.versions.toml` | `linphone-sdk-android` fixado em `5.5.48-pre.5+687a2d1e8c` (antes `5.5.+`) | Builds reproduzíveis | 2026-12-09 | Não |
+| `gradle/libs.versions.toml` | `linphone-sdk-android` fixado em `5.5.46` estável (antes `5.5.48-pre.5+687a2d1e8c` e, no upstream, `5.5.+`) | Builds reproduzíveis e alinhamento com o iOS | 2026-12-10 | Não |
 | `app/src/main/res/values/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX | 2026-12-09 | Não |
 | `app/src/main/res/values-pt-rBR/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX / pt-BR | 2026-12-09 | Não |
 | `app/src/main/res/values/colors.xml` | Cor `evox_icon_background` (temporária) | Ícone temporário | 2026-12-09 | Não |
@@ -47,7 +48,16 @@
 | `app/src/main/java/org/linphone/ui/main/help/fragment/HelpFragment.kt` | Oculta links EVOX ainda sem URL | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/ui/main/fragment/DrawerMenuFragment.kt` | Oculta Ajuda enquanto as URLs EVOX não existirem | Fase 1 | 2026-12-10 | Não |
 | `app/src/main/res/values/strings.xml`, `values-pt-rBR/strings.xml` | Textos EVOX, remoção de links Belledonne e ajustes pt-BR | RF-13 | 2026-12-10 | Não |
+| `app/src/main/res/values-*/strings.xml` | Mensagem de remoção de conta sem o link `sip.linphone.org` em todos os idiomas | RF-13 | 2026-12-10 | Não |
+| `app/src/main/res/values/strings.xml` | Correção de reticências, © e emojis corrompidos na Fase 1 | Qualidade dos textos em inglês | 2026-12-10 | Sim (parte) |
+| `app/src/main/res/color/primary_button_label_color.xml`, `drawable/shape_primary_button_disabled_background.xml`, `values/evox_config.xml` | Estado desabilitado do botão principal legível (texto `#5E5160` sobre `#F3E6EE`) | Contraste/acessibilidade | 2026-12-10 | Não |
+| `app/src/main/res/values/evox_config.xml` | Comentário do transporte confirmado (UDP 5060) | Fase 1.1 | 2026-12-10 | Não |
+| `app/src/main/AndroidManifest.xml`, `ui/main/MainActivity.kt` | Removido o esquema `linphone-config` e o tratamento de intent de provisionamento remoto (fora do escopo v1) | Segurança (A-01) | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/utils/LinphoneUtils.kt` | Provisionamento remoto aceita apenas HTTPS (rejeita `http://` e `file://`) | Segurança (A-01) | 2026-12-10 | Sim (parte) |
+| `app/src/main/res/xml/backup_rules.xml`, `xml/data_extraction_rules.xml` | `.linphonerc` e logs (diretório `files`) excluídos de backup e transferência | Segurança (A-03) | 2026-12-10 | Não |
+| `app/build.gradle.kts` | Versão EVOX `0.2.1` (`versionCode` `201`) | Versionamento EVOX | 2026-12-10 | Não |
 | `app/src/main/res/layout*/` (chamadas/contatos) | Endereços de exemplo `sip.linphone.org` trocados por `sip.evox.net.br` | Remover marca Linphone | 2026-12-10 | Não |
+| `app/src/main/res/layout*/` (contatos/reuniões) | Valores padrão `Belledonne Comm` e `linphone.com/wjre.fr` esvaziados | Remover marca Linphone | 2026-12-10 | Não |
 | `app/src/main/res/layout/welcome_page_1.xml`, `layout-land/welcome_page_1.xml` | Logotipo horizontal EVOX no onboarding | RF-12 | 2026-12-10 | Não |
 | `.github/workflows/ci.yml` | Publica o APK debug como artefato | Teste pelo usuário | 2026-12-10 | Não |
 
@@ -74,7 +84,7 @@
 - [x] Ícone EVOX aplicado (símbolo "e" sobre fundo branco, com camada monocromática).
 - [ ] URLs EVOX de termos, privacidade, ajuda e contato (itens ocultos enquanto vazias).
 - [ ] STUN/TURN próprio da EVOX (vazio; STUN desligado até existir).
-- [ ] Confirmar o transporte/porta UDP 5060 dos dois serviços.
+- [x] Transporte/porta confirmados pela EVOX em 2026-12-09: UDP 5060 em `sip.evox.net.br` e `suite.evox.net.br`.
 - [ ] Configuração Firebase da EVOX (`google-services.json` do projeto `br.net.evox.softphone`), criada no console
       do Firebase e fornecida localmente/por secret do CI.
 - [ ] Assinatura de release da EVOX (keystore próprio, fora do Git).

@@ -82,18 +82,17 @@ class LinphoneUtils {
         @AnyThread
         fun getRemoteProvisioningUrlFromUri(uri: String): String? {
             val linphoneScheme = "linphone-config:"
+            // FORK: EVOX v1 has no remote provisioning; if it is re-enabled, accept HTTPS only.
             return if (uri.startsWith(linphoneScheme)) {
                 val remoteConfigUri = uri.substring(linphoneScheme.length)
-                val url = when {
-                    remoteConfigUri.startsWith("http://") || remoteConfigUri.startsWith("https://") -> remoteConfigUri
-                    remoteConfigUri.startsWith("file://") -> remoteConfigUri
+                when {
+                    remoteConfigUri.startsWith("https://") -> remoteConfigUri
                     remoteConfigUri.startsWith("//") -> "https:$remoteConfigUri"
-                    else -> "https://$remoteConfigUri"
+                    else -> null
                 }
-                url
             } else {
                 val isValidUrl = Patterns.WEB_URL.matcher(uri).matches()
-                if (!isValidUrl) {
+                if (!isValidUrl || !uri.startsWith("https://")) {
                     return null
                 }
                 uri

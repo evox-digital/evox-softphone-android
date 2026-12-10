@@ -125,7 +125,6 @@
                 <data android:scheme="sips-linphone" />
                 <data android:scheme="linphone-sip" />
                 <data android:scheme="linphone-sips" />
-                <data android:scheme="linphone-config" />
             </intent-filter>
 
         </activity>
