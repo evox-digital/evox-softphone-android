@@ -52,7 +52,7 @@
 | `app/src/main/res/values/strings.xml` | Correção de reticências, © e emojis corrompidos na Fase 1 | Qualidade dos textos em inglês | 2026-12-10 | Sim (parte) |
 | `app/src/main/res/color/primary_button_label_color.xml`, `drawable/shape_primary_button_disabled_background.xml`, `values/evox_config.xml` | Estado desabilitado do botão principal legível (texto `#5E5160` sobre `#F3E6EE`) | Contraste/acessibilidade | 2026-12-10 | Não |
 | `app/src/main/res/values/evox_config.xml` | Comentário do transporte confirmado (UDP 5060) | Fase 1.1 | 2026-12-10 | Não |
-| `app/src/main/AndroidManifest.xml` | Removido o esquema `linphone-config` do intent-filter (provisionamento remoto fora do escopo v1) | Segurança (A-01) | 2026-12-10 | Não |
+| `app/src/main/AndroidManifest.xml`, `ui/main/MainActivity.kt` | Removido o esquema `linphone-config` e o tratamento de intent de provisionamento remoto (fora do escopo v1) | Segurança (A-01) | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/utils/LinphoneUtils.kt` | Provisionamento remoto aceita apenas HTTPS (rejeita `http://` e `file://`) | Segurança (A-01) | 2026-12-10 | Sim (parte) |
 | `app/src/main/res/xml/backup_rules.xml`, `xml/data_extraction_rules.xml` | `.linphonerc` e logs (diretório `files`) excluídos de backup e transferência | Segurança (A-03) | 2026-12-10 | Não |
 | `app/build.gradle.kts` | Versão EVOX `0.2.1` (`versionCode` `201`) | Versionamento EVOX | 2026-12-10 | Não |

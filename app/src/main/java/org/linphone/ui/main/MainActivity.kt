@@ -587,12 +587,7 @@ class MainActivity : GenericActivity() {
                 handleSendIntent(intent, true)
             }
             Intent.ACTION_VIEW -> {
-                val uri = intent.data?.toString() ?: ""
-                if (uri.startsWith("linphone-config:")) {
-                    handleConfigIntent(uri)
-                } else {
-                    handleCallIntent(intent)
-                }
+                handleCallIntent(intent)
             }
             Intent.ACTION_DIAL, Intent.ACTION_CALL -> {
                 handleCallIntent(intent)
@@ -811,24 +806,6 @@ class MainActivity : GenericActivity() {
                 // Skip network reachability test, this code will be called too soon
                 coreContext.startAudioCall(address, skipNetworkReachabilityTest = true)
             }
-        }
-    }
-
-    private fun handleConfigIntent(uri: String) {
-        Log.i("$TAG Trying to parse config intent [$uri] as remote provisioning URL")
-        val url = LinphoneUtils.getRemoteProvisioningUrlFromUri(uri)
-        if (url == null) {
-            Log.e("$TAG Couldn't parse URI [$uri] into a valid remote provisioning URL, aborting")
-            return
-        }
-
-        coreContext.postOnCoreThread { core ->
-            core.provisioningUri = url
-            Log.w("$TAG Remote provisioning URL set to [$url], restarting Core now")
-            core.stop()
-            Log.i("$TAG Core has been stopped, let's restart it")
-            core.start()
-            Log.i("$TAG Core has been restarted")
         }
     }
 
