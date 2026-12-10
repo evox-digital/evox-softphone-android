@@ -24,7 +24,6 @@
 | `app/build.gradle.kts` | `applicationId` → `br.net.evox.softphone` (namespace Kotlin `org.linphone` inalterado) | Identidade EVOX | 2026-12-09 | Não |
 | `app/build.gradle.kts` | Versão EVOX `0.1.0` (`versionName`) e `versionCode` `100` (esquema `major*10000 + minor*100 + patch`) | Versionamento EVOX | 2026-12-09 | Não |
 | `gradle/libs.versions.toml` | `linphone-sdk-android` fixado em `5.5.48-pre.5+687a2d1e8c` (antes `5.5.+`) | Builds reproduzíveis | 2026-12-09 | Não |
-| `app/src/main/java/org/linphone/utils/Event.kt` | Ajuste de indentação exigido pelo `ktlintFormat` do upstream | Build idempotente (o CI falha se o build alterar arquivos) | 2026-12-09 | Sim |
 | `app/src/main/res/values/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX | 2026-12-09 | Não |
 | `app/src/main/res/values-pt-rBR/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX / pt-BR | 2026-12-09 | Não |
 | `app/src/main/res/values/colors.xml` | Cor `evox_icon_background` (temporária) | Ícone temporário | 2026-12-09 | Não |
