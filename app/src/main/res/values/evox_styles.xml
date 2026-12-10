@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FORK: EVOX layout typography (PRD 7.1). Use only these styles on the EVOX screens. -->
+<resources>
+    <style name="EvoxTitle">
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+    <style name="EvoxSectionTitle">
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+    </style>
+    <style name="EvoxCardService">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/evox_text_secondary</item>
+    </style>
+    <style name="EvoxCardUser">
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+    </style>
+    <style name="EvoxRecentName">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="EvoxBody">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+    </style>
+    <style name="EvoxCaption">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/evox_text_tertiary</item>
+    </style>
+    <style name="EvoxLabelUpper">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/evox_text_tertiary</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="EvoxBadge">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+    <style name="EvoxNavLabel">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="EvoxKeyDigit">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="EvoxKeyLetter">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/evox_keypad_secondary</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+    <style name="EvoxDialerNumber">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">start</item>
+    </style>
+    <style name="EvoxCallTitle">
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+    </style>
+    <style name="EvoxCallNumber">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/evox_text_secondary</item>
+    </style>
+    <style name="EvoxCallTimer">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">44sp</item>
+        <item name="android:textColor">@color/evox_accent_text</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="EvoxButtonCall">
+        <item name="android:fontFamily">@font/inter_semi_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/evox_on_accent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/evox_call_green_bg</item>
+    </style>
+    <style name="EvoxSettingsRowTitle">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/evox_text</item>
+    </style>
+    <style name="EvoxSettingsRowSummary">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/evox_text_tertiary</item>
+    </style>
+</resources>

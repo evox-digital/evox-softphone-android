@@ -32,6 +32,8 @@ automatically_accept_direction=2 #receive only
 tunnel=disabled
 auto_download_incoming_voice_recordings=1
 auto_download_incoming_icalendars=1
+# FORK: EVOX opens in the dark theme by default (PRD RF-14).
+dark_mode=1
 
 [tunnel]
 host=

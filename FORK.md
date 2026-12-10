@@ -26,6 +26,11 @@
 | `app/build.gradle.kts` | `applicationId` → `br.net.evox.softphone` (namespace Kotlin `org.linphone` inalterado) | Identidade EVOX | 2026-12-09 | Não |
 | `app/build.gradle.kts` | Versão EVOX `0.1.0` (`versionName`) e `versionCode` `100` (esquema `major*10000 + minor*100 + patch`) | Versionamento EVOX | 2026-12-09 | Não |
 | `gradle/libs.versions.toml` | `linphone-sdk-android` fixado em `5.5.46` estável (antes `5.5.48-pre.5+687a2d1e8c` e, no upstream, `5.5.+`) | Builds reproduzíveis e alinhamento com o iOS | 2026-12-10 | Não |
+| `app/src/main/res/navigation/main_nav_graph.xml` | `evoxHomeFragment` como início; destinos `evoxSettingsFragment` | Layout "Cartões de linha" | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/main/MainActivity.kt` | Não restaura a última tela do upstream; o app sempre abre no Início EVOX | Layout "Cartões de linha" | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/core/CorePreferences.kt` | `dark_mode` default `1` (escuro) | RF-14 | 2026-12-10 | Não |
+| `app/src/main/assets/linphonerc_default` | `dark_mode=1` | RF-14 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/main/settings/viewmodel/SettingsViewModel.kt` | Oculta os seletores de tema/cor do upstream (Aparência fica na tela EVOX) | RF-14 | 2026-12-10 | Não |
 | `app/src/main/res/values/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX | 2026-12-09 | Não |
 | `app/src/main/res/values-pt-rBR/strings.xml` | Nome do app → "EVOX Fone" (`appName`) | Identidade EVOX / pt-BR | 2026-12-09 | Não |
 | `app/src/main/res/values/colors.xml` | Cor `evox_icon_background` (temporária) | Ícone temporário | 2026-12-09 | Não |
@@ -71,8 +76,14 @@
 | `app/src/main/java/org/linphone/ui/assistant/model/EvoxConfig.kt` | Modelo e leitura da configuração EVOX |
 | `app/src/main/java/org/linphone/ui/assistant/fragment/EvoxServiceFragment.kt` | Escolha entre Linha EVOX e PABX Empresarial |
 | `app/src/main/java/org/linphone/ui/assistant/fragment/EvoxLoginFragment.kt` | Login EVOX somente usuário/senha |
-| `app/src/main/res/layout/assistant_evox_service_fragment.xml` | Layout da escolha de serviço |
-| `app/src/main/res/layout/assistant_evox_login_fragment.xml` | Layout do login EVOX |
+| `app/src/main/java/org/linphone/ui/main/evox/EvoxHomeFragment.kt` | Início "Cartões de linha" (contas, recentes, barra inferior) |
+| `app/src/main/java/org/linphone/ui/main/evox/EvoxDialerFragment.kt` | Discador em painel com seleção de linha |
+| `app/src/main/java/org/linphone/ui/main/evox/EvoxSettingsFragment.kt` | Configurações EVOX com Aparência (Escuro/Claro) |
+| `app/src/main/res/layout/fragment_evox_home.xml`, `dialog_evox_dialer.xml`, `fragment_evox_settings.xml` | Layouts das telas EVOX |
+| `app/src/main/res/layout/assistant_evox_service_fragment.xml`, `assistant_evox_login_fragment.xml` | Layouts do assistente EVOX |
+| `app/src/main/res/layout/evox_line_card.xml`, `evox_recent_call_row.xml`, `evox_dialer_key.xml`, `evox_settings_row.xml` | Itens reutilizáveis das telas EVOX |
+| `app/src/main/res/values/evox_tokens.xml`, `values-night/evox_tokens.xml`, `values/evox_styles.xml`, `values/evox_layout_strings.xml`, `values-pt-rBR/evox_layout_strings.xml` | Tokens, tipografia e textos das telas EVOX |
+| `app/src/main/res/drawable/evox_*.xml`, `res/color/evox_pill_text_color.xml` | Formas, ícones e seletores das telas EVOX |
 | `app/src/main/res/drawable-nodpi/evox_logo_horizontal.png`, `evox_symbol.png` | Assets da marca EVOX |
 
 ## Configurações de segurança alteradas em relação ao padrão

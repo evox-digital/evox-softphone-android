@@ -38,7 +38,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.UiThread
 import androidx.car.app.connection.CarConnection
 import androidx.core.app.ActivityCompat
-import androidx.core.os.bundleOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -47,7 +46,6 @@ import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
-import androidx.navigation.NavDestination
 import androidx.navigation.NavOptions
 import androidx.navigation.findNavController
 import kotlin.math.max
@@ -102,18 +100,6 @@ class MainActivity : GenericActivity() {
     private var currentlyDisplayedAuthDialog: Dialog? = null
 
     private var navigatedToDefaultFragment = false
-
-    private val destinationListener = object : NavController.OnDestinationChangedListener {
-        override fun onDestinationChanged(
-            controller: NavController,
-            destination: NavDestination,
-            arguments: Bundle?
-        ) {
-            Log.i("$TAG Latest visited fragment was restored")
-            navigatedToDefaultFragment = true
-            controller.removeOnDestinationChangedListener(this)
-        }
-    }
 
     private val postNotificationsPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -520,52 +506,9 @@ class MainActivity : GenericActivity() {
                 }
             }
 
-            val defaultFragmentId = getPreferences(MODE_PRIVATE).getInt(
-                DEFAULT_FRAGMENT_KEY,
-                HISTORY_FRAGMENT_ID
-            )
-            Log.i(
-                "$TAG Trying to navigate to set default destination [$defaultFragmentId]"
-            )
-            try {
-                val navOptionsBuilder = NavOptions.Builder()
-                navOptionsBuilder.setPopUpTo(R.id.historyListFragment, true)
-                navOptionsBuilder.setLaunchSingleTop(true)
-                val navOptions = navOptionsBuilder.build()
-                val args = bundleOf()
-                when (defaultFragmentId) {
-                    CONTACTS_FRAGMENT_ID -> {
-                        findNavController().addOnDestinationChangedListener(destinationListener)
-                        findNavController().navigate(
-                            R.id.contactsListFragment,
-                            args,
-                            navOptions
-                        )
-                    }
-                    CHAT_FRAGMENT_ID -> {
-                        findNavController().addOnDestinationChangedListener(destinationListener)
-                        findNavController().navigate(
-                            R.id.conversationsListFragment,
-                            args,
-                            navOptions
-                        )
-                    }
-                    MEETINGS_FRAGMENT_ID -> {
-                        findNavController().addOnDestinationChangedListener(destinationListener)
-                        findNavController().navigate(
-                            R.id.meetingsListFragment,
-                            args,
-                            navOptions
-                        )
-                    }
-                    else -> {
-                        Log.i("$TAG Default fragment is the same as the latest visited one")
-                        navigatedToDefaultFragment = true
-                    }
-                }
-            } catch (ise: IllegalStateException) {
-                Log.e("$TAG Can't navigate to Conversations fragment: $ise")
-            }
+            // FORK: EVOX always opens on the Home screen ("Cartões de linha").
+            // The upstream restore-last-fragment behavior is intentionally disabled.
+            navigatedToDefaultFragment = true
         } catch (ise: IllegalStateException) {
             Log.i("$TAG Failed to handle intent: $ise")
         }

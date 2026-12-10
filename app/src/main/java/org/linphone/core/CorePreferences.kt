@@ -320,7 +320,8 @@ class CorePreferences
     var darkMode: Int
         get() {
             if (!darkModeAllowed) return 0
-            return config.getInt("app", "dark_mode", -1)
+            // FORK: EVOX defaults to the dark theme; an explicit choice is still respected.
+            return config.getInt("app", "dark_mode", 1)
         }
         set(value) {
             config.setInt("app", "dark_mode", value)

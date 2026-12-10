@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FORK: EVOX layout strings in pt-BR (PRD 7.1). -->
+<resources>
+    <string name="evox_home_title">Suas linhas</string>
+    <string name="evox_home_add_line">Adicionar linha</string>
+    <string name="evox_home_recents">Recentes</string>
+    <string name="evox_home_see_all">Ver tudo</string>
+    <string name="evox_home_empty_lines">Nenhuma linha ainda. Adicione sua linha EVOX para começar.</string>
+    <string name="evox_home_empty_recents">Nenhuma chamada recente.</string>
+    <string name="evox_home_default_badge">Padrão</string>
+    <string name="evox_home_status_connected">Conectada</string>
+    <string name="evox_home_status_connecting">Conectando</string>
+    <string name="evox_home_status_failed">Falha</string>
+    <string name="evox_home_service_line">Linha EVOX</string>
+    <string name="evox_home_service_pabx">PABX Empresarial</string>
+    <string name="evox_home_service_unknown">Linha</string>
+
+    <string name="evox_nav_home">Início</string>
+    <string name="evox_nav_contacts">Contatos</string>
+    <string name="evox_nav_dialer">Abrir teclado</string>
+    <string name="evox_nav_settings">Configurações</string>
+
+    <string name="evox_recent_made">Feita</string>
+    <string name="evox_recent_received">Recebida</string>
+    <string name="evox_recent_missed">Perdida</string>
+
+    <string name="evox_dialer_title">Ligar por</string>
+    <string name="evox_dialer_number_hint">Número</string>
+    <string name="evox_dialer_call">Ligar</string>
+    <string name="evox_dialer_delete">Apagar</string>
+    <string name="evox_dialer_close">Fechar teclado</string>
+
+    <string name="evox_settings_title">Configurações</string>
+    <string name="evox_settings_appearance">Aparência</string>
+    <string name="evox_settings_lines">Minhas linhas</string>
+    <string name="evox_settings_lines_summary">Gerenciar contas e a linha padrão</string>
+    <string name="evox_settings_notifications">Notificações</string>
+    <string name="evox_settings_notifications_summary">Chamadas e correio de voz</string>
+    <string name="evox_settings_audio">Áudio</string>
+    <string name="evox_settings_audio_summary">Toque e dispositivo de saída</string>
+    <string name="evox_settings_about">Sobre o EVOX Fone</string>
+    <string name="evox_settings_about_summary">Versão %1$s · baseado no Linphone (GPLv3)</string>
+    <string name="evox_settings_general">Geral</string>
+    <string name="evox_settings_upstream">Configurações avançadas</string>
+    <string name="evox_settings_upstream_summary">Rede, codecs, contatos e segurança</string>
+    <string name="evox_settings_licenses">Licenças</string>
+
+    <string name="evox_appearance_title">Aparência</string>
+    <string name="evox_appearance_description">Escolha o tema do app. O escuro é o padrão.</string>
+    <string name="evox_appearance_dark">Escuro</string>
+    <string name="evox_appearance_dark_summary">Padrão</string>
+    <string name="evox_appearance_light">Claro</string>
+    <string name="evox_appearance_light_summary">Fundo branco</string>
+
+    <string name="evox_call_by">Em chamada por %1$s · %2$s</string>
+    <string name="evox_call_incoming">Chamada recebida</string>
+    <string name="evox_call_mute">Mudo</string>
+    <string name="evox_call_keypad">Teclado</string>
+    <string name="evox_call_speaker">Viva-voz</string>
+    <string name="evox_call_hold">Espera</string>
+    <string name="evox_call_transfer">Transferir</string>
+    <string name="evox_call_audio">Áudio</string>
+    <string name="evox_call_hangup">Desligar</string>
+    <string name="evox_call_answer">Atender</string>
+    <string name="evox_call_decline">Recusar</string>
+
+    <string name="evox_about_version">Versão %1$s</string>
+    <string name="evox_about_basis">Baseado no Linphone (GPLv3)</string>
+</resources>

@@ -3,7 +3,31 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav_graph"
-    app:startDestination="@id/historyListFragment">
+    app:startDestination="@id/evoxHomeFragment">
+
+    <!-- FORK: EVOX Home ("Cartões de linha") is the start destination (PRD 7.1). -->
+    <fragment
+        android:id="@+id/evoxHomeFragment"
+        android:name="org.linphone.ui.main.evox.EvoxHomeFragment"
+        android:label="EvoxHomeFragment"
+        tools:layout="@layout/fragment_evox_home">
+        <action
+            android:id="@+id/action_evoxHomeFragment_to_evoxSettingsFragment"
+            app:destination="@id/evoxSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/evoxSettingsFragment"
+        android:name="org.linphone.ui.main.evox.EvoxSettingsFragment"
+        android:label="EvoxSettingsFragment"
+        tools:layout="@layout/fragment_evox_settings">
+        <action
+            android:id="@+id/action_evoxSettingsFragment_to_settingsFragment"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_evoxSettingsFragment_to_helpFragment"
+            app:destination="@id/helpFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/contactsListFragment"
