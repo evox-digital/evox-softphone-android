@@ -15,6 +15,11 @@
 
 - Textos em inglês com caracteres corrompidos (reticências, © e emojis) desde a Fase 1.
 
+### Segurança
+
+- Provisionamento remoto: deep link `linphone-config` removido e apenas HTTPS aceito se for reativado.
+- `.linphonerc` (credencial SIP/HA1) e logs excluídos de backup em nuvem e transferência entre aparelhos.
+
 ## [0.2.0] — 2026-12-10
 
 ### Adicionado

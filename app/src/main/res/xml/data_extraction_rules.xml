@@ -5,15 +5,11 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <!-- FORK: .linphonerc keeps the SIP credential/HA1 and the SDK writes logs next to it. -->
+        <exclude domain="file" path="." />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <!-- FORK: never transfer .linphonerc/SIP credentials or logs to another device. -->
+        <exclude domain="file" path="." />
     </device-transfer>
-    -->
 </data-extraction-rules>
