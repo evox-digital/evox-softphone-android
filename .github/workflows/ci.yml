@@ -52,6 +52,12 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon --console=plain
 
+      - name: Verify the build did not modify tracked files
+        run: git diff --exit-code
+
+      - name: ktlint
+        run: ./gradlew ktlintCheck --no-daemon --console=plain
+
       - name: Android lint
         run: ./gradlew lint --no-daemon --console=plain
 

@@ -16,6 +16,9 @@ plugins {
 
 // FORK: EVOX applicationId; the Kotlin namespace stays org.linphone for upstream compatibility.
 val packageName = "br.net.evox.softphone"
+// FORK: EVOX SemVer and an independent versionCode (major*10000 + minor*100 + patch).
+val evoxVersionName = "0.1.0"
+val evoxVersionCode = 100
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
@@ -38,7 +41,7 @@ if (crashlyticsAvailable) {
     println("Crashlytics has been disabled because either google-services.json file wasn't found or local Linphone SDK build folder isn't configured")
 }
 
-var gitVersion = "6.2.11"
+var gitVersion = evoxVersionName
 var gitBranch = ""
 try {
     val gitDescribe = ProcessBuilder()
@@ -107,8 +110,8 @@ android {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
-        versionCode = 602011 // 6.02.011
-        versionName = "6.2.11"
+        versionCode = evoxVersionCode
+        versionName = evoxVersionName
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
@@ -155,7 +158,7 @@ android {
             isDebuggable = true
             isJniDebuggable = true
 
-            val appVersion = gitVersion
+            val appVersion = evoxVersionName
             val appBranch = gitBranch
             println("Debug flavor app version is [$appVersion], app branch is [$appBranch]")
             resValue("string", "linphone_app_version", appVersion)
@@ -186,7 +189,7 @@ android {
             )
             signingConfig = signingConfigs.getByName("release")
 
-            val appVersion = gitVersion
+            val appVersion = evoxVersionName
             val appBranch = gitBranch
             println("Release flavor app version is [$appVersion], app branch is [$appBranch]")
             resValue("string", "linphone_app_version", appVersion)
