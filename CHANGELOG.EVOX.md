@@ -2,6 +2,19 @@
 
 > Este arquivo registra as mudanças do fork EVOX Fone. O `CHANGELOG.md` do upstream permanece intacto.
 
+## [0.2.1] — 2026-12-10
+
+### Alterado
+
+- `linphone-sdk-android` atualizado da pré-versão `5.5.48-pre.5+687a2d1e8c` para a versão estável `5.5.46`, a mesma
+  do app iOS.
+- Botão principal desabilitado com contraste legível: texto `#5E5160` sobre `#F3E6EE` (6,15:1).
+- Remoção de conta sem link da Belledonne em todos os idiomas traduzidos.
+
+### Corrigido
+
+- Textos em inglês com caracteres corrompidos (reticências, © e emojis) desde a Fase 1.
+
 ## [0.2.0] — 2026-12-10
 
 ### Adicionado
