@@ -47,7 +47,7 @@
     <string name="help_troubleshooting_debug_logs_upload_error_toast_message">Falha ao enviar logs de depuração</string>
     <string name="settings_calls_adaptive_rate_control_title">Controle adaptativo de taxa</string>
     <string name="settings_conversations_mark_as_read_when_dismissing_notif_title">Marcar conversa como lida ao dispensar notificação de mensagem</string>
-    <string name="welcome_page_2_message">Suas comunicações estão seguras graças à nossa <b>criptografia de ponta a ponta</b> .</string>
+    <string name="welcome_page_2_message">Suas chamadas usam a segurança do serviço <b>EVOX</b>.</string>
     <string name="help_about_user_guide_subtitle">Aprenda a dominar todos os recursos do aplicativo, passo a passo.</string>
     <string name="help_troubleshooting_subtitle">Transmita seus logs de diagnóstico para facilitar a resolução de bugs.</string>
     <string name="settings_calls_vibrate_while_ringing_title">Vibrar enquanto a chamada recebida está tocando</string>
@@ -92,7 +92,7 @@
     <string name="settings_advanced_create_e2e_encrypted_conferences_title">Criar reuniões e chamadas em grupo com criptografia de ponta a ponta</string>
     <string name="device_id">ID do dispositivo</string>
     <string name="sip_address_domain">Domínio</string>
-    <string name="username">Nome de usuário</string>
+    <string name="username">Usuário</string>
     <string name="authentication_id">ID de autenticação (se diferente)</string>
     <string name="password">Senha</string>
     <string name="phone_number">Número de telefone</string>
@@ -125,11 +125,11 @@
     <string name="notification_push_received_title">&appName;</string>
     <string name="notification_push_received_message">Procurando por novas mensagens</string>
     <string name="notification_keep_app_alive_message">Clique para abrir</string>
-    <string name="welcome_page_title">Bem vindo</string>
+    <string name="welcome_page_title">Bem-vindo</string>
     <string name="welcome_page_subtitle">ao &appName;</string>
     <string name="welcome_page_2_title">Seguro</string>
     <string name="welcome_page_3_title">Código aberto</string>
-    <string name="welcome_page_3_message">Um aplicativo <b>gratuito</b> e de código aberto desde <b>2001</b> .</string>
+    <string name="welcome_page_3_message">Aplicativo de <b>código aberto</b> baseado no <b>Linphone</b> (GPLv3).</string>
     <string name="sip_address_copied_to_clipboard_toast">Endereço SIP copiado para a área de transferência</string>
     <string name="new_account_configured_toast">Nova conta configurada</string>
     <string name="file_successfully_exported_to_media_store_toast">O arquivo foi exportado para a galeria nativa</string>
@@ -144,7 +144,7 @@
     <string name="assistant_dialog_general_terms_and_privacy_policy_message">Ao continuar, você aceita nossos %1$s e %2$s.</string>
     <string name="assistant_dialog_confirm_phone_number_title">Confirmar número de telefone</string>
     <string name="assistant_dialog_confirm_phone_number_message">Tem certeza de que seu número de telefone é %s?</string>
-    <string name="assistant_account_login">Login</string>
+    <string name="assistant_account_login">Entrar</string>
     <string name="assistant_scan_qr_code">Escanear QR code</string>
     <string name="assistant_login_third_party_sip_account">Usar uma conta SIP de terceiros</string>
     <string name="assistant_login_third_party_sip_account_title">Conta SIP de terceiros</string>
@@ -325,7 +325,7 @@
     <string name="settings_advanced_audio_codecs_stereo_subtitle">estéreo</string>
     <string name="settings_advanced_video_codecs_title">Codecs de vídeo</string>
     <string name="notification_file_transfer_title">&appName;</string>
-    <string name="welcome_page_1_message">Um aplicativo de comunicação <b>francês</b>, <b>seguro</b> e de <b>código aberto</b>.</string>
+    <string name="welcome_page_1_message">Chamadas de voz da sua linha <b>EVOX</b>, onde você estiver.</string>
     <string name="conversation_menu_go_to_info">Informações da conversa</string>
     <string name="conversation_menu_media_files">Mídia</string>
     <string name="settings_contacts_presence_subscribe_title">Acompanhar o status de presença</string>
@@ -351,7 +351,7 @@
     <string name="manage_account_device_remove">Remover</string>
     <string name="manage_account_device_last_connection">Última conexão:</string>
     <string name="manage_account_dialog_remove_account_title">Sair da sua conta?</string>
-    <string name="manage_account_dialog_remove_account_message">Se você deseja excluir sua conta permanentemente, acesse: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">Remova esta conta do app. Sua linha continua ativa na EVOX.</string>
     <string name="account_settings_stun_server_url_title">URL do servidor STUN/TURN</string>
     <string name="account_settings_enable_ice_title">Ativar ICE</string>
     <string name="account_settings_enable_turn_title">Ativar TURN</string>

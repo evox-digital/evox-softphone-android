@@ -366,7 +366,8 @@ class CorePreferences
 
     @get:AnyThread
     val defaultDomain: String
-        get() = config.getString("app", "default_domain", "sip.linphone.org")!!
+        // FORK: EVOX has no Linphone default domain; the EVOX assistant sets the service domain.
+        get() = config.getString("app", "default_domain", "")!!
 
     @get:AnyThread
     val darkModeAllowed: Boolean

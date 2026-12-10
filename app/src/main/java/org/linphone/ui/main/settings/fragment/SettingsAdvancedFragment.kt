@@ -81,6 +81,11 @@ class SettingsAdvancedFragment : GenericMainFragment() {
             goBack()
         }
 
+        // FORK: remote provisioning is out of scope for EVOX Fone v1.
+        binding.remoteProvisioningLabel.visibility = View.GONE
+        binding.remoteProvisioning.visibility = View.GONE
+        binding.downloadAndApply.visibility = View.GONE
+
         binding.setAndroidSettingsClickListener {
             (requireActivity() as GenericActivity).goToAndroidPermissionSettings()
         }

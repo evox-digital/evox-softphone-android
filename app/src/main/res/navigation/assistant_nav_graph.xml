@@ -3,7 +3,35 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/assistant_nav_graph"
-    app:startDestination="@id/landingFragment">
+    app:startDestination="@id/evoxServiceFragment">
+
+    <fragment
+        android:id="@+id/evoxServiceFragment"
+        android:name="org.linphone.ui.assistant.fragment.EvoxServiceFragment"
+        android:label="EvoxServiceFragment"
+        tools:layout="@layout/assistant_evox_service_fragment">
+
+        <action
+            android:id="@+id/action_evoxServiceFragment_to_evoxLoginFragment"
+            app:destination="@id/evoxLoginFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:launchSingleTop="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/evoxLoginFragment"
+        android:name="org.linphone.ui.assistant.fragment.EvoxLoginFragment"
+        android:label="EvoxLoginFragment"
+        tools:layout="@layout/assistant_evox_login_fragment">
+
+        <argument
+            android:name="service"
+            app:argType="string"
+            android:defaultValue="line" />
+    </fragment>
 
     <fragment
         android:id="@+id/registerFragment"
@@ -89,7 +117,9 @@
 
         <action
             android:id="@+id/action_permissionsFragment_to_landingFragment"
-            app:destination="@id/landingFragment"
+            app:destination="@id/evoxServiceFragment"
+            app:popUpTo="@id/evoxServiceFragment"
+            app:popUpToInclusive="false"
             app:enterAnim="@anim/slide_in_right"
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"

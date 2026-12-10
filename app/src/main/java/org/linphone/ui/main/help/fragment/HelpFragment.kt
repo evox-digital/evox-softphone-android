@@ -96,6 +96,20 @@ class HelpFragment : GenericMainFragment() {
             openUrlInBrowser(url)
         }
 
+        // FORK: hide EVOX links that have no URL yet.
+        val userGuideVisible = getString(R.string.website_user_guide_url).isNotEmpty()
+        binding.userGuideIcon.visibility = if (userGuideVisible) View.VISIBLE else View.GONE
+        binding.userGuideTitle.visibility = if (userGuideVisible) View.VISIBLE else View.GONE
+        binding.userGuideSubtitle.visibility = if (userGuideVisible) View.VISIBLE else View.GONE
+        val privacyVisible = getString(R.string.website_privacy_policy_url).isNotEmpty()
+        binding.privacyPolicyIcon.visibility = if (privacyVisible) View.VISIBLE else View.GONE
+        binding.privacyPolicyTitle.visibility = if (privacyVisible) View.VISIBLE else View.GONE
+        binding.privacyPolicySubtitle.visibility = if (privacyVisible) View.VISIBLE else View.GONE
+        val translateVisible = getString(R.string.website_translate_weblate_url).isNotEmpty()
+        binding.translateIcon.visibility = if (translateVisible) View.VISIBLE else View.GONE
+        binding.translateTitle.visibility = if (translateVisible) View.VISIBLE else View.GONE
+        binding.translateSubtitle.visibility = if (translateVisible) View.VISIBLE else View.GONE
+
         viewModel.newVersionAvailableEvent.observe(viewLifecycleOwner) {
             it.consume { pair ->
                 val version = pair.first
