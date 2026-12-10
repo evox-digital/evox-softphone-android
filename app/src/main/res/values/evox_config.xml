@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FORK: single source of EVOX values (services, transport, colors and links).
+    Empty URLs/values mean the corresponding feature is pending and must stay hidden.
+-->
+<resources>
+    <string name="evox_service_line_id" translatable="false">line</string>
+    <string name="evox_service_line_name">Linha EVOX</string>
+    <string name="evox_service_line_description">Telefone fixo da EVOX</string>
+    <string name="evox_service_line_domain" translatable="false">sip.evox.net.br</string>
+    <string name="evox_service_line_port" translatable="false">5060</string>
+    <string name="evox_service_line_transport" translatable="false">udp</string>
+
+    <string name="evox_service_pabx_id" translatable="false">pabx</string>
+    <string name="evox_service_pabx_name">PABX Empresarial</string>
+    <string name="evox_service_pabx_description">Ramal da sua empresa</string>
+    <string name="evox_service_pabx_domain" translatable="false">suite.evox.net.br</string>
+    <string name="evox_service_pabx_port" translatable="false">5060</string>
+    <string name="evox_service_pabx_transport" translatable="false">udp</string>
+
+    <!-- Pending: EVOX-owned endpoints. Empty values keep the feature hidden. -->
+    <string name="evox_stun_server" translatable="false"></string>
+    <string name="evox_terms_url" translatable="false"></string>
+    <string name="evox_privacy_url" translatable="false"></string>
+    <string name="evox_help_url" translatable="false"></string>
+    <string name="evox_contact_url" translatable="false"></string>
+
+    <string name="evox_service_choose_title">Escolha o serviço</string>
+    <string name="evox_service_choose_subtitle">Use os dados da sua linha fornecidos pela EVOX.</string>
+    <string name="evox_login_title">Entrar na sua conta</string>
+    <string name="evox_login_username_label">Usuário</string>
+    <string name="evox_login_password_label">Senha</string>
+    <string name="evox_login_button">Entrar</string>
+    <string name="evox_login_server_label">Servidor</string>
+    <string name="evox_login_service_label">Serviço</string>
+
+    <color name="evox_primary">#BF1276</color>
+    <color name="evox_primary_light">#F7D9EA</color>
+    <color name="evox_secondary">#F82862</color>
+    <color name="evox_intermediate">#D81868</color>
+</resources>

@@ -10,10 +10,10 @@
     <color name="background_color_dark_mode">#191919</color>
     <color name="background_color_alt_dark_mode">#303030</color>
 
-    <color name="orange_main_100">#FFEACB</color>
-    <color name="orange_main_500">#FF5E00</color>
-    <!-- FORK: temporary EVOX icon background until the brand identity is defined. -->
-    <color name="evox_icon_background">#0F2A44</color>
+    <!-- FORK: EVOX brand color values (resource names kept for upstream compatibility). -->
+    <color name="orange_main_100">@color/evox_primary_light</color>
+    <color name="orange_main_500">@color/evox_primary</color>
+    <color name="evox_icon_background">#FFFFFF</color>
 
     <color name="gray_main2_100">#EEF6F8</color>
     <color name="gray_main2_200">#DFECF2</color>

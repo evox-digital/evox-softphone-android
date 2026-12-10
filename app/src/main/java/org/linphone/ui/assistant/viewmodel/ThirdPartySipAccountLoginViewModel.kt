@@ -57,6 +57,12 @@ class ThirdPartySipAccountLoginViewModel
 
     val displayName = MutableLiveData<String>()
 
+    // FORK: EVOX account label shown as "service - user" in the app.
+    val accountLabel = MutableLiveData<String>()
+
+    // FORK: the EVOX login requires a password (the upstream form also allows Bearer auth).
+    var requirePassword = false
+
     val transport = MutableLiveData<String>()
 
     val internationalPrefix = MutableLiveData<String>()
@@ -107,8 +113,10 @@ class ThirdPartySipAccountLoginViewModel
                     registrationInProgress.postValue(false)
                     core.removeListener(this)
 
-                    // Set new account as default
-                    core.defaultAccount = newlyCreatedAccount
+                    // FORK: keep the existing default account; the first account remains the default.
+                    if (core.defaultAccount == null) {
+                        core.defaultAccount = newlyCreatedAccount
+                    }
                     accountLoggedInEvent.postValue(Event(true))
                 } else if (state == RegistrationState.Failed) {
                     registrationInProgress.postValue(false)
@@ -144,6 +152,10 @@ class ThirdPartySipAccountLoginViewModel
             loginEnabled.value = isLoginButtonEnabled()
         }
         loginEnabled.addSource(domain) {
+            loginEnabled.value = isLoginButtonEnabled()
+        }
+        // FORK: keep the EVOX login button in sync with the required password.
+        loginEnabled.addSource(password) {
             loginEnabled.value = isLoginButtonEnabled()
         }
 
@@ -235,7 +247,11 @@ class ThirdPartySipAccountLoginViewModel
 
             val accountParams = core.createAccountParams()
 
-            if (displayName.value.orEmpty().isNotEmpty()) {
+            val serviceLabel = accountLabel.value.orEmpty().trim()
+            if (serviceLabel.isNotEmpty()) {
+                // FORK: make the service and user visible as the account display name (RF-03).
+                identityAddress.displayName = "$serviceLabel - $user"
+            } else if (displayName.value.orEmpty().isNotEmpty()) {
                 identityAddress.displayName = displayName.value.orEmpty().trim()
             }
             accountParams.identityAddress = identityAddress
@@ -313,8 +329,9 @@ class ThirdPartySipAccountLoginViewModel
 
     @UiThread
     private fun isLoginButtonEnabled(): Boolean {
-        // Password isn't mandatory as authentication could be Bearer
-        return username.value.orEmpty().isNotEmpty() && domain.value.orEmpty().isNotEmpty()
+        // Password isn't mandatory as authentication could be Bearer, unless EVOX requires it.
+        return username.value.orEmpty().isNotEmpty() && domain.value.orEmpty().isNotEmpty() &&
+            (!requirePassword || password.value.orEmpty().isNotEmpty())
     }
 
     @UiThread

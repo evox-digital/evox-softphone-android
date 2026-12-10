@@ -359,14 +359,16 @@ class CorePreferences
 
     @get:AnyThread @set:WorkerThread
     var pushNotificationCompatibleDomains: Array<String>
-        get() = config.getStringList("app", "push_notification_domains", arrayOf("sip.linphone.org"))
+        // FORK: no Linphone push domain; the EVOX push gateway will set its domains in Fase 2.
+        get() = config.getStringList("app", "push_notification_domains", emptyArray())
         set(value) {
             config.setStringList("app", "push_notification_domains", value)
         }
 
     @get:AnyThread
     val defaultDomain: String
-        get() = config.getString("app", "default_domain", "sip.linphone.org")!!
+        // FORK: EVOX has no Linphone default domain; the EVOX assistant sets the service domain.
+        get() = config.getString("app", "default_domain", "")!!
 
     @get:AnyThread
     val darkModeAllowed: Boolean

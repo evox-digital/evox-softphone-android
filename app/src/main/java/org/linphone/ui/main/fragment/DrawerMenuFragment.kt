@@ -37,6 +37,7 @@ import org.linphone.R
 import org.linphone.core.tools.Log
 import org.linphone.databinding.DrawerMenuBinding
 import org.linphone.ui.assistant.AssistantActivity
+import org.linphone.ui.assistant.model.EvoxConfig
 import org.linphone.ui.main.MainActivity
 import org.linphone.ui.main.settings.fragment.AccountProfileFragmentDirections
 import org.linphone.ui.main.viewmodel.DrawerMenuViewModel
@@ -71,6 +72,11 @@ class DrawerMenuFragment : GenericMainFragment() {
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = viewModel
         observeToastEvents(viewModel)
+
+        // FORK: hide Help/About while the EVOX URLs are pending.
+        if (!EvoxConfig.hasHelp(requireContext())) {
+            binding.help.visibility = View.GONE
+        }
 
         binding.setSettingsClickedListener {
             val navController = (requireActivity() as MainActivity).findNavController()

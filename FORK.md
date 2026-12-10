@@ -16,6 +16,7 @@
 | Versão EVOX | Linphone de origem |
 |---|---|
 | 0.1.0 | 6.2.11 |
+| 0.2.0 | 6.2.11 |
 
 ## Alterações no núcleo (arquivos do projeto-base)
 
@@ -32,12 +33,34 @@
 | `app/google-services.json` | Removido do versionamento (configuração Firebase da Belledonne) | Firebase da EVOX não é commitado | 2026-12-09 | Não |
 | `.gitignore` | Ignora `app/google-services.json` | Segurança | 2026-12-09 | Não |
 | `README.md` | Seção de identificação do fork no topo | Transparência GPLv3 | 2026-12-09 | Não |
+| `app/src/main/res/values/evox_config.xml` | Fonte única dos serviços/domínios/portas/transporte, URLs e cores EVOX | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/res/values/colors.xml` | Valores das cores de destaque do upstream apontando para as cores EVOX | Identidade EVOX | 2026-12-10 | Não |
+| `app/src/main/res/mipmap-anydpi/ic_launcher*.xml` e `mipmap-*/ic_launcher*.png`, `linphone_launcher_icon_foreground.png`, `evox_launcher_icon_monochrome.png` | Ícone EVOX (símbolo "e" sobre fundo branco) e camada monocromática | Identidade EVOX | 2026-12-10 | Não |
+| `app/src/main/assets/linphonerc_default` | Serviços, vídeo, chat, reuniões, STUN, logs e versão desligados; sem domínio Linphone | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/assets/assistant_*_default_values` | Defaults do assistente sem serviços da Belledonne | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/core/CoreContext.kt` | Não reabilita URLs de logs/versão da Belledonne | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/core/CorePreferences.kt` | Domínio padrão e domínios de push vazios | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/assistant/AssistantActivity.kt` | Back do assistente considera a tela de serviços EVOX | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/assistant/viewmodel/ThirdPartySipAccountLoginViewModel.kt` | Nome de exibição "serviço - usuário", senha obrigatória e conta padrão preservada | RF-03/RN-03 | 2026-12-10 | Sim (parte) |
+| `app/src/main/res/navigation/assistant_nav_graph.xml` | Serviços EVOX como início do assistente; telas de login EVOX; remove caminho para o assistente Linphone | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/main/settings/fragment/SettingsAdvancedFragment.kt` | Oculta provisionamento remoto | Fora de escopo v1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/main/help/fragment/HelpFragment.kt` | Oculta links EVOX ainda sem URL | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/java/org/linphone/ui/main/fragment/DrawerMenuFragment.kt` | Oculta Ajuda enquanto as URLs EVOX não existirem | Fase 1 | 2026-12-10 | Não |
+| `app/src/main/res/values/strings.xml`, `values-pt-rBR/strings.xml` | Textos EVOX, remoção de links Belledonne e ajustes pt-BR | RF-13 | 2026-12-10 | Não |
+| `app/src/main/res/layout*/` (chamadas/contatos) | Endereços de exemplo `sip.linphone.org` trocados por `sip.evox.net.br` | Remover marca Linphone | 2026-12-10 | Não |
+| `app/src/main/res/layout/welcome_page_1.xml`, `layout-land/welcome_page_1.xml` | Logotipo horizontal EVOX no onboarding | RF-12 | 2026-12-10 | Não |
+| `.github/workflows/ci.yml` | Publica o APK debug como artefato | Teste pelo usuário | 2026-12-10 | Não |
 
 ## Extensões próprias (código novo, fora do núcleo)
 
 | Pasta/módulo | Propósito |
 |---|---|
-| — | Nenhuma extensão própria até o momento |
+| `app/src/main/java/org/linphone/ui/assistant/model/EvoxConfig.kt` | Modelo e leitura da configuração EVOX |
+| `app/src/main/java/org/linphone/ui/assistant/fragment/EvoxServiceFragment.kt` | Escolha entre Linha EVOX e PABX Empresarial |
+| `app/src/main/java/org/linphone/ui/assistant/fragment/EvoxLoginFragment.kt` | Login EVOX somente usuário/senha |
+| `app/src/main/res/layout/assistant_evox_service_fragment.xml` | Layout da escolha de serviço |
+| `app/src/main/res/layout/assistant_evox_login_fragment.xml` | Layout do login EVOX |
+| `app/src/main/res/drawable-nodpi/evox_logo_horizontal.png`, `evox_symbol.png` | Assets da marca EVOX |
 
 ## Configurações de segurança alteradas em relação ao padrão
 
@@ -48,8 +71,10 @@
 
 ## Pendências
 
-- [ ] Ícone definitivo do app (identidade visual da EVOX ainda não definida). Ícone temporário "EVOX" registrado
-      no código; ver `docs/PROGRESS.md` do repositório privado.
+- [x] Ícone EVOX aplicado (símbolo "e" sobre fundo branco, com camada monocromática).
+- [ ] URLs EVOX de termos, privacidade, ajuda e contato (itens ocultos enquanto vazias).
+- [ ] STUN/TURN próprio da EVOX (vazio; STUN desligado até existir).
+- [ ] Confirmar o transporte/porta UDP 5060 dos dois serviços.
 - [ ] Configuração Firebase da EVOX (`google-services.json` do projeto `br.net.evox.softphone`), criada no console
       do Firebase e fornecida localmente/por secret do CI.
 - [ ] Assinatura de release da EVOX (keystore próprio, fora do Git).
