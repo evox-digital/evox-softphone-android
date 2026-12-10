@@ -52,6 +52,9 @@
 | `app/src/main/res/values/strings.xml` | Correção de reticências, © e emojis corrompidos na Fase 1 | Qualidade dos textos em inglês | 2026-12-10 | Sim (parte) |
 | `app/src/main/res/color/primary_button_label_color.xml`, `drawable/shape_primary_button_disabled_background.xml`, `values/evox_config.xml` | Estado desabilitado do botão principal legível (texto `#5E5160` sobre `#F3E6EE`) | Contraste/acessibilidade | 2026-12-10 | Não |
 | `app/src/main/res/values/evox_config.xml` | Comentário do transporte confirmado (UDP 5060) | Fase 1.1 | 2026-12-10 | Não |
+| `app/src/main/res/values/evox_tokens.xml`, `values-night/evox_tokens.xml` | Tokens de cor do layout "Cartões de linha" (PRD 7.1) | Fase 1.2 | 2026-12-10 | Não |
+| `app/src/main/res/font/inter_*.ttf`, `poppins_*.ttf`, `app/src/main/assets/licenses/OFL-*.txt` | Fontes Inter/Poppins (licença OFL) e créditos | Fase 1.2 | 2026-12-10 | Não |
+| `app/src/main/res/values-*/strings.xml` | Textos das boas-vindas sem promessa de criptografia (todos os idiomas) | Fase 1.2 (A.3) | 2026-12-10 | Não |
 | `app/src/main/AndroidManifest.xml`, `ui/main/MainActivity.kt` | Removido o esquema `linphone-config` e o tratamento de intent de provisionamento remoto (fora do escopo v1) | Segurança (A-01) | 2026-12-10 | Não |
 | `app/src/main/java/org/linphone/utils/LinphoneUtils.kt` | Provisionamento remoto aceita apenas HTTPS (rejeita `http://` e `file://`) | Segurança (A-01) | 2026-12-10 | Sim (parte) |
 | `app/src/main/res/xml/backup_rules.xml`, `xml/data_extraction_rules.xml` | `.linphonerc` e logs (diretório `files`) excluídos de backup e transferência | Segurança (A-03) | 2026-12-10 | Não |
