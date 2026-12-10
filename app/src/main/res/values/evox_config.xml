@@ -8,6 +8,7 @@
     <string name="evox_service_line_name">Linha EVOX</string>
     <string name="evox_service_line_description">Telefone fixo da EVOX</string>
     <string name="evox_service_line_domain" translatable="false">sip.evox.net.br</string>
+    <!-- Transport confirmed by EVOX on 2026-12-09: UDP 5060. -->
     <string name="evox_service_line_port" translatable="false">5060</string>
     <string name="evox_service_line_transport" translatable="false">udp</string>
 
@@ -15,6 +16,7 @@
     <string name="evox_service_pabx_name">PABX Empresarial</string>
     <string name="evox_service_pabx_description">Ramal da sua empresa</string>
     <string name="evox_service_pabx_domain" translatable="false">suite.evox.net.br</string>
+    <!-- Transport confirmed by EVOX on 2026-12-09: UDP 5060. -->
     <string name="evox_service_pabx_port" translatable="false">5060</string>
     <string name="evox_service_pabx_transport" translatable="false">udp</string>
 
@@ -38,4 +40,7 @@
     <color name="evox_primary_light">#F7D9EA</color>
     <color name="evox_secondary">#F82862</color>
     <color name="evox_intermediate">#D81868</color>
+    <!-- Disabled primary button: 6.15:1 contrast (#5E5160 on #F3E6EE). -->
+    <color name="evox_disabled_text">#5E5160</color>
+    <color name="evox_disabled_background">#F3E6EE</color>
 </resources>
