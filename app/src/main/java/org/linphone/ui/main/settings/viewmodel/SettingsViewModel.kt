@@ -293,8 +293,9 @@ class SettingsViewModel
             showConversationsSettings.postValue(!corePreferences.disableChat)
             showMeetingsSettings.postValue(!corePreferences.disableMeetings)
             ldapAvailable.postValue(core.ldapAvailable())
-            showThemeSelector.postValue(corePreferences.darkModeAllowed)
-            showColorSelector.postValue(corePreferences.changeMainColorAllowed)
+            // FORK: EVOX controls appearance (dark/light) in its own Settings screen; keep one source.
+            showThemeSelector.postValue(false)
+            showColorSelector.postValue(false)
             showAdvancedSettings.postValue(!corePreferences.hideAdvancedSettings)
             showDeveloperSettings.postValue(corePreferences.showDeveloperSettings)
         }

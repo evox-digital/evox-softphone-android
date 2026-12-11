@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+<!-- FORK: EVOX Settings with Appearance selector, PRD 7.1. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/evox_bg">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/back"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="-10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="10dp"
+                    android:src="@drawable/caret_left"
+                    android:tint="@color/evox_text"
+                    android:contentDescription="@string/content_description_go_back_icon" />
+
+                <TextView
+                    style="@style/EvoxTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textSize="22sp"
+                    android:text="@string/evox_settings_title" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/EvoxLabelUpper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/evox_settings_appearance" />
+
+            <TextView
+                style="@style/EvoxBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/evox_text_secondary"
+                android:text="@string/evox_appearance_description" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <LinearLayout
+                    android:id="@+id/dark_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:background="@drawable/evox_appearance_card_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="@drawable/evox_preview_dark_bg"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <View
+                                android:layout_width="60dp"
+                                android:layout_height="8dp"
+                                android:background="@drawable/evox_preview_bar" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/evox_line_card_default_bg" />
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/evox_line_card_bg" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/evox_preview_bar" />
+
+                            <View
+                                android:layout_width="100dp"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="6dp"
+                                android:background="@drawable/evox_preview_bar" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:background="@drawable/evox_center_dial_bg" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:id="@+id/dark_check"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/evox_check_circle" />
+
+                            <ImageView
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/check"
+                                android:tint="@color/evox_on_accent"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <TextView
+                            style="@style/EvoxBody"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/inter_semi_bold"
+                            android:text="@string/evox_appearance_dark" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/EvoxCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/evox_appearance_dark_summary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/light_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:background="@drawable/evox_appearance_card_bg"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="@drawable/evox_preview_light_bg"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <View
+                                android:layout_width="60dp"
+                                android:layout_height="8dp"
+                                android:background="@drawable/evox_preview_bar_light" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/evox_line_card_default_bg" />
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/evox_surface_container_bg" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/evox_preview_bar_light" />
+
+                            <View
+                                android:layout_width="100dp"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="6dp"
+                                android:background="@drawable/evox_preview_bar_light" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:background="@drawable/evox_center_dial_bg" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:id="@+id/light_check"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:visibility="gone">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/evox_check_circle" />
+
+                            <ImageView
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/check"
+                                android:tint="@color/evox_on_accent"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <View
+                            android:id="@+id/light_check_empty"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:background="@drawable/evox_check_empty" />
+
+                        <TextView
+                            style="@style/EvoxBody"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/inter_semi_bold"
+                            android:text="@string/evox_appearance_light" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/EvoxCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/evox_appearance_light_summary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/EvoxLabelUpper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/evox_settings_general" />
+
+            <LinearLayout
+                android:id="@+id/settings_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/evox_surface_container_bg"
+                android:clipToOutline="true" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

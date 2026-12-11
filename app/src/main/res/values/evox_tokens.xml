@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FORK: EVOX layout tokens (light theme). Dark values live in values-night/evox_tokens.xml.
+    PRD section 7.1. Use only these tokens on the EVOX screens.
+-->
+<resources>
+    <color name="evox_bg">#F7F2F5</color>
+    <color name="evox_surface">#FFFFFF</color>
+    <color name="evox_surface_alt">#FFFFFF</color>
+    <color name="evox_surface_muted">#F3E6EE</color>
+    <color name="evox_border">#EADFE6</color>
+    <color name="evox_border_subtle">#EADFE6</color>
+
+    <color name="evox_text">#1D1020</color>
+    <color name="evox_text_secondary">#5E5160</color>
+    <color name="evox_text_tertiary">#6B5E6B</color>
+
+    <color name="evox_accent">#BF1276</color>
+    <color name="evox_accent_text">#BF1276</color>
+    <color name="evox_on_accent">#FFFFFF</color>
+    <color name="evox_on_accent_secondary">#FBE3EF</color>
+
+    <color name="evox_call_green">#15803D</color>
+    <color name="evox_call_green_text">#2C7A4F</color>
+    <color name="evox_call_red">#D92D3A</color>
+    <color name="evox_call_red_text">#B42330</color>
+
+    <color name="evox_avatar_neutral_bg">#F3E6EE</color>
+    <color name="evox_avatar_neutral_text">#8E0D58</color>
+    <color name="evox_avatar_missed_bg">#FDE8EA</color>
+    <color name="evox_avatar_missed_text">#B42330</color>
+    <color name="evox_avatar_success_bg">#E8F5EE</color>
+    <color name="evox_avatar_success_text">#1E7A48</color>
+
+    <color name="evox_service_pabx_text">#5B3FA8</color>
+    <color name="evox_nav_bg">#FFFFFF</color>
+    <color name="evox_nav_border">#EADFE6</color>
+    <color name="evox_nav_inactive">#6B5E6B</color>
+
+    <color name="evox_sheet_bg">#FFFFFF</color>
+    <color name="evox_sheet_scrim">#D8CFD4</color>
+    <color name="evox_keypad_bg">#FFFFFF</color>
+    <color name="evox_keypad_border">#EADFE6</color>
+    <color name="evox_keypad_secondary">#5E5160</color>
+    <color name="evox_control_bg">#F3E6EE</color>
+    <color name="evox_control_icon">#1D1020</color>
+    <color name="evox_control_active_bg">#BF1276</color>
+    <color name="evox_control_active_icon">#FFFFFF</color>
+
+    <color name="evox_ring">#BF1276</color>
+    <color name="evox_ring_secondary">#F82862</color>
+    <color name="evox_placeholder_logo_bg">#EADFE6</color>
+
+    <!-- In-call screen (PRD 7.1): light theme uses the solid magenta background. -->
+    <color name="evox_call_screen_bg">#BF1276</color>
+    <color name="evox_call_line_text">#FFFFFF</color>
+    <color name="evox_call_title">#FFFFFF</color>
+    <color name="evox_call_line_dot">#FFFFFF</color>
+    <color name="evox_call_number">#FBE3EF</color>
+    <color name="evox_call_timer">#FFFFFF</color>
+    <color name="evox_call_panel_bg">#FFFFFF</color>
+    <color name="evox_call_panel_border">#00000000</color>
+    <color name="evox_call_control_bg">#F3E6EE</color>
+    <color name="evox_call_control_icon">#8E0D58</color>
+    <color name="evox_call_control_label">#3A2A35</color>
+    <color name="evox_call_control_active_bg">#BF1276</color>
+    <color name="evox_call_control_active_icon">#FFFFFF</color>
+    <color name="evox_call_hangup_bg">#2A0B1E</color>
+    <color name="evox_call_hangup_text">#FFFFFF</color>
+    <color name="evox_call_hangup_icon">#FF5A66</color>
+</resources>

@@ -2,6 +2,22 @@
 
 > Este arquivo registra as mudanças do fork EVOX Fone. O `CHANGELOG.md` do upstream permanece intacto.
 
+## [0.3.0] — 2026-12-10
+
+### Adicionado
+
+- Layout "Cartões de linha" (RF-12/RF-14, PRD 7.1): tela Início com cartões das linhas, recentes e barra inferior
+  (Início, teclado, Contatos); discador em painel com "Ligar por"; tela "Em chamada" com painel de controles e
+  "Desligar" largo; configurações EVOX com Aparência.
+- Tela EVOX de chamada recebida com o app aberto (Atender/Recusar).
+- Fontes Inter (texto) e Poppins (títulos), com licença OFL nos créditos.
+- Tokens de cor dos dois temas, com Escuro como padrão e troca imediata/persistida em Configurações › Aparência.
+
+### Alterado
+
+- Botão "Ligar" com o verde `#15803D` (5,0:1 com texto branco) nos dois temas.
+- Tema do upstream reutilizado para claro/escuro; seletores de cor originais ocultados.
+
 ## [0.2.1] — 2026-12-10
 
 ### Alterado

@@ -12,7 +12,7 @@
         tools:layout="@layout/call_outgoing_fragment">
         <action
             android:id="@+id/action_outgoingCallFragment_to_activeCallFragment"
-            app:destination="@id/activeCallFragment"
+            app:destination="@id/evoxActiveCallFragment"
             app:popUpTo="@id/outgoingCallFragment"
             app:popUpToInclusive="true"
             app:launchSingleTop="true"/>
@@ -37,7 +37,7 @@
         tools:layout="@layout/call_incoming_fragment">
         <action
             android:id="@+id/action_incomingCallFragment_to_activeCallFragment"
-            app:destination="@id/activeCallFragment"
+            app:destination="@id/evoxActiveCallFragment"
             app:popUpTo="@id/incomingCallFragment"
             app:popUpToInclusive="true"
             app:launchSingleTop="true" />
@@ -50,7 +50,7 @@
     </fragment>
 
     <action android:id="@+id/action_global_incomingCallFragment"
-        app:destination="@id/incomingCallFragment"
+        app:destination="@id/evoxIncomingCallFragment"
         app:popUpTo="@id/outgoingCallFragment"
         app:popUpToInclusive="true"
         app:launchSingleTop="true"/>
@@ -93,8 +93,64 @@
     </fragment>
 
     <action android:id="@+id/action_global_activeCallFragment"
-        app:destination="@id/activeCallFragment"
+        app:destination="@id/evoxActiveCallFragment"
         app:popUpTo="@id/activeCallFragment"
+        app:popUpToInclusive="true"
+        app:launchSingleTop="true"/>
+
+    <fragment
+        android:id="@+id/evoxActiveCallFragment"
+        android:name="org.linphone.ui.call.evox.EvoxActiveCallFragment"
+        android:label="EvoxActiveCallFragment"
+        tools:layout="@layout/fragment_evox_active_call">
+        <action
+            android:id="@+id/action_evoxActiveCallFragment_to_transferCallFragment"
+            app:destination="@id/transferCallFragment"
+            app:enterAnim="@anim/slide_in"
+            app:popExitAnim="@anim/slide_out"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_evoxActiveCallFragment_to_callsListFragment"
+            app:destination="@id/callsListFragment"
+            app:enterAnim="@anim/slide_in"
+            app:popExitAnim="@anim/slide_out"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_evoxActiveCallFragment_to_activeConferenceCallFragment"
+            app:destination="@id/activeConferenceCallFragment"
+            app:popUpTo="@id/evoxActiveCallFragment"
+            app:popUpToInclusive="true"
+            app:launchSingleTop="true" />
+    </fragment>
+
+    <action android:id="@+id/action_global_evoxActiveCallFragment"
+        app:destination="@id/evoxActiveCallFragment"
+        app:popUpTo="@id/evoxActiveCallFragment"
+        app:popUpToInclusive="true"
+        app:launchSingleTop="true"/>
+
+    <fragment
+        android:id="@+id/evoxIncomingCallFragment"
+        android:name="org.linphone.ui.call.evox.EvoxIncomingCallFragment"
+        android:label="EvoxIncomingCallFragment"
+        tools:layout="@layout/fragment_evox_incoming_call">
+        <action
+            android:id="@+id/action_evoxIncomingCallFragment_to_evoxActiveCallFragment"
+            app:destination="@id/evoxActiveCallFragment"
+            app:popUpTo="@id/evoxIncomingCallFragment"
+            app:popUpToInclusive="true"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/action_evoxIncomingCallFragment_to_activeConferenceCallFragment"
+            app:destination="@id/activeConferenceCallFragment"
+            app:popUpTo="@id/evoxIncomingCallFragment"
+            app:popUpToInclusive="true"
+            app:launchSingleTop="true" />
+    </fragment>
+
+    <action android:id="@+id/action_global_evoxIncomingCallFragment"
+        app:destination="@id/evoxIncomingCallFragment"
+        app:popUpTo="@id/outgoingCallFragment"
         app:popUpToInclusive="true"
         app:launchSingleTop="true"/>
 
@@ -122,7 +178,7 @@
             app:destination="@id/activeConferenceCallFragment" />
         <action
             android:id="@+id/action_callsListFragment_to_activeCallFragment"
-            app:destination="@id/activeCallFragment" />
+            app:destination="@id/evoxActiveCallFragment" />
     </fragment>
 
     <fragment
@@ -142,7 +198,7 @@
         tools:layout="@layout/call_active_conference_fragment">
         <action
             android:id="@+id/action_activeConferenceCallFragment_to_activeCallFragment"
-            app:destination="@id/activeCallFragment"
+            app:destination="@id/evoxActiveCallFragment"
             app:popUpTo="@id/activeConferenceCallFragment"
             app:popUpToInclusive="true"
             app:launchSingleTop="true" />

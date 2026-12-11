@@ -17,8 +17,8 @@ plugins {
 // FORK: EVOX applicationId; the Kotlin namespace stays org.linphone for upstream compatibility.
 val packageName = "br.net.evox.softphone"
 // FORK: EVOX SemVer and an independent versionCode (major*10000 + minor*100 + patch).
-val evoxVersionName = "0.2.1"
-val evoxVersionCode = 201
+val evoxVersionName = "0.3.0"
+val evoxVersionCode = 300
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()

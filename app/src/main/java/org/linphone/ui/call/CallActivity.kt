@@ -50,6 +50,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlin.math.max
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.linphone.CallNavGraphDirections
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.LinphoneApplication.Companion.corePreferences
 import org.linphone.R
@@ -60,6 +61,8 @@ import org.linphone.databinding.CallActivityBinding
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.call.conference.fragment.ActiveConferenceCallFragmentDirections
 import org.linphone.ui.call.conference.fragment.ConferenceLayoutMenuDialogFragment
+import org.linphone.ui.call.evox.EvoxActiveCallFragmentDirections
+import org.linphone.ui.call.evox.EvoxIncomingCallFragmentDirections
 import org.linphone.ui.call.fragment.ActiveCallFragmentDirections
 import org.linphone.ui.call.fragment.AudioDevicesMenuDialogFragment
 import org.linphone.ui.call.fragment.CallsListFragmentDirections
@@ -308,7 +311,9 @@ class CallActivity : GenericActivity() {
         callsViewModel.goToCallsListEvent.observe(this) {
             it.consume {
                 val navController = findNavController(R.id.call_nav_container)
-                if (navController.currentDestination?.id == R.id.activeCallFragment) {
+                if (navController.currentDestination?.id == R.id.evoxActiveCallFragment) {
+                    navController.navigate(R.id.action_evoxActiveCallFragment_to_callsListFragment)
+                } else if (navController.currentDestination?.id == R.id.activeCallFragment) {
                     val action =
                         ActiveCallFragmentDirections.actionActiveCallFragmentToCallsListFragment()
                     navController.navigate(action)
@@ -553,6 +558,17 @@ class CallActivity : GenericActivity() {
                     IncomingCallFragmentDirections.actionIncomingCallFragmentToActiveConferenceCallFragment()
                 }
             }
+            R.id.evoxIncomingCallFragment -> {
+                if (notInConference) {
+                    Log.i("$TAG Going from EVOX incoming call fragment to call fragment")
+                    EvoxIncomingCallFragmentDirections.actionEvoxIncomingCallFragmentToEvoxActiveCallFragment()
+                } else {
+                    Log.i(
+                        "$TAG Going from EVOX incoming call fragment to conference call fragment"
+                    )
+                    EvoxIncomingCallFragmentDirections.actionEvoxIncomingCallFragmentToActiveConferenceCallFragment()
+                }
+            }
             R.id.activeCallFragment -> {
                 if (notInConference) {
                     Log.i("$TAG Going from call fragment to call fragment")
@@ -560,6 +576,15 @@ class CallActivity : GenericActivity() {
                 } else {
                     Log.i("$TAG Going from call fragment to conference call fragment")
                     ActiveCallFragmentDirections.actionActiveCallFragmentToActiveConferenceCallFragment()
+                }
+            }
+            R.id.evoxActiveCallFragment -> {
+                if (notInConference) {
+                    Log.i("$TAG Going from EVOX call fragment to call fragment")
+                    CallNavGraphDirections.actionGlobalEvoxActiveCallFragment()
+                } else {
+                    Log.i("$TAG Going from EVOX call fragment to conference call fragment")
+                    EvoxActiveCallFragmentDirections.actionEvoxActiveCallFragmentToActiveConferenceCallFragment()
                 }
             }
             R.id.activeConferenceCallFragment -> {
