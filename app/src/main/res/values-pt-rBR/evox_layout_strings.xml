@@ -52,7 +52,7 @@
     <string name="evox_appearance_light">Claro</string>
     <string name="evox_appearance_light_summary">Fundo branco</string>
 
-    <string name="evox_call_by">Em chamada por %1$s · %2$s</string>
+    <string name="evox_call_by">Em chamada pela %1$s · %2$s</string>
     <string name="evox_call_incoming">Chamada recebida</string>
     <string name="evox_call_mute">Mudo</string>
     <string name="evox_call_keypad">Teclado</string>

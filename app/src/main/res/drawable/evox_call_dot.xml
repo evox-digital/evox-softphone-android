@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FORK: EVOX in-call line indicator dot (PRD 7.1). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/evox_call_line_dot" />
+    <size android:width="10dp" android:height="10dp" />
+</shape>

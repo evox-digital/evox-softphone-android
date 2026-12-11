@@ -46,4 +46,22 @@
     <color name="evox_ring">#BF1276</color>
     <color name="evox_ring_secondary">#F82862</color>
     <color name="evox_placeholder_logo_bg">#2E0F22</color>
+
+    <!-- In-call screen (PRD 7.1): dark theme. -->
+    <color name="evox_call_screen_bg">#14060E</color>
+    <color name="evox_call_line_text">#FFFFFF</color>
+    <color name="evox_call_title">#FFFFFF</color>
+    <color name="evox_call_line_dot">#F82862</color>
+    <color name="evox_call_number">#D9C4D0</color>
+    <color name="evox_call_timer">#FF7AA8</color>
+    <color name="evox_call_panel_bg">#1D0A16</color>
+    <color name="evox_call_panel_border">#3F1C31</color>
+    <color name="evox_call_control_bg">#2E0F22</color>
+    <color name="evox_call_control_icon">#FFFFFF</color>
+    <color name="evox_call_control_label">#E9D6E1</color>
+    <color name="evox_call_control_active_bg">#BF1276</color>
+    <color name="evox_call_control_active_icon">#FFFFFF</color>
+    <color name="evox_call_hangup_bg">#D92D3A</color>
+    <color name="evox_call_hangup_text">#FFFFFF</color>
+    <color name="evox_call_hangup_icon">#FFFFFF</color>
 </resources>
